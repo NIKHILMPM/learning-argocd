@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: chai-app
+  namespace: argocd
+
+  annotations:
+    notifications.argoproj.io/subscribe.on-health-degraded.email: "nikhilmpm88@gmail.com"
+    notifications.argoproj.io/subscribe.on-deployed.email: "nikhilmpm88@gmail.com"
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/NIKHILMPM/argocd-demos.git
+    targetRevision: main
+    path: applicationsets/chai-app
+
+  destination:
+    server: https://172.22.0.4:6443
+    namespace: chaiapp-ns
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

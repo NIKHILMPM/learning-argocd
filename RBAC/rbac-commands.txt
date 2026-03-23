@@ -1,0 +1,4 @@
+argocd account update-password --account alice
+
+argocd addmin settings rbac can alice get applications "myproject/*" -n argocd
+
